@@ -11,7 +11,7 @@ conn = st.connection("gsheets", type=GSheetsConnection)
 
 def load_data():
     # Đọc dữ liệu từ Google Sheets
-    return conn.read(worksheet="jobs", ttl="0")
+    return conn.read(worksheet="jobs", ttl=0)
 
 # --- BỘ LỌC SIDEBAR ---
 st.sidebar.header("🔍 BỘ LỌC")
@@ -71,4 +71,5 @@ st.divider()
 if st.download_button("📥 Xuất báo cáo Toàn đơn vị (Excel)", 
                       data=df[(df['week']==sel_week) & (df['type']==sel_type)].to_csv(index=False).encode('utf-8-sig'),
                       file_name=f"BC_Tong_Hop_{sel_week}.csv"):
+
     st.success("Đã xuất file!")
